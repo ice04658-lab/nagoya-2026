@@ -392,10 +392,42 @@ function rerollQuest(index) {
   if (card) card.outerHTML = renderQuest(index);
 }
 
+/* tenki.jp 的公開城市預報連結；不可將跨網站抓取或過期數值標成即時預報。 */
+const tenkiForecast = {
+  nagoya: ['名古屋市中村區', 'https://tenki.jp/forecast/5/26/5110/23105/10days.html'],
+  takayama: ['高山市', 'https://tenki.jp/forecast/5/24/5220/21203/10days.html'],
+  inuyama: ['犬山市', 'https://tenki.jp/forecast/5/26/5110/23215/10days.html'],
+  centrair: ['中部機場／常滑市', 'https://tenki.jp/forecast/5/26/5110/23216/']
+};
+const weatherByDay = [
+  { areas: ['nagoya', 'centrair'], note: '抵達名古屋：留意機場降雨與夜間市區溫差。' },
+  { areas: ['takayama'], note: '高山老街：看降雨與最低溫，注意石板路濕滑。' },
+  { areas: ['takayama', 'nagoya'], mountain: true, note: '🏔️ 新穗高纜車山頂的氣溫、強風、降雪與高山市區不同。請另外查當日纜車運行與山區天氣。' },
+  { areas: ['nagoya'], note: '大須與榮：雨天可先選擇室內商場，預留街道步行時間。' },
+  { areas: ['inuyama', 'centrair'], note: '犬山城及機場飯店：留意風雨及夜間氣溫。' },
+  { areas: ['centrair'], note: '返台日：搭機前另外確認航空公司及機場交通公告。' }
+];
+function renderWeather(index) {
+  const info = weatherByDay[index];
+  const links = info.areas.map(key => {
+    const [name, url] = tenkiForecast[key];
+    return externalLink('🌦️ ' + name + '｜查看最新預報', url);
+  }).join('');
+  const mountain = info.mountain ? externalLink('🚡 新穗高纜車即時運行', 'https://shinhotaka-ropeway.jp/') : '';
+  return '<section class="day-weather" aria-label="當日天氣預報">' +
+    '<div class="weather-title"><h3>🌤️ 當日天氣預報</h3><span>來源：tenki.jp</span></div>' +
+    '<p class="weather-note">點選地區查看最新天氣、最高／最低溫與降水機率。</p>' +
+    '<div class="weather-links">' + links + mountain + '</div>' +
+    '<p class="weather-note">' + escapeHtml(info.note) + '</p>' +
+    '<p class="weather-disclaimer">預報隨時變動；本站不直接擷取 tenki.jp 數值。離線可閱讀行程，但開啟最新預報須連網。</p>' +
+    '</section>';
+}
+
 function renderDay(day, index) {
   return `
     <div class="section-head"><h2 id="view-title" tabindex="-1">${escapeHtml(day.title)}</h2><span class="mini">DAY ${index + 1} · ${escapeHtml(day.date)}（${escapeHtml(day.weekday)}）</span></div>
     <p class="summary">${escapeHtml(day.summary)} 以下為行程表所列時間，交通與營業資訊請於出發前核對。</p>
+    ${renderWeather(index)}
     <ol class="timeline route-enter" role="list" aria-label="每日時間軸">
       ${day.cards.map(renderCard).join('')}
     </ol>
