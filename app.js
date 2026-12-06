@@ -1,6 +1,6 @@
 const airport = '中部國際機場';
 const via = 'VIA INN 名古屋新幹線口';
-const koko = 'KOKO 酒店 飛驒高山';
+const amanek = 'HOTEL AMANEK Hida Takayama';
 const vessel = 'VESSEL INN 榮';
 const comfort = '中部國際機場 舒適飯店（Comfort Hotel）';
 const vesselMap = 'ベッセルイン栄駅前';
@@ -52,14 +52,14 @@ const days = [
   {
     date: '12/08', weekday: '二', city: '高山', title: '高山古街散策',
     summary: '宮川朝市、古街小吃、神社與泡湯。',
-    stay: koko, hotelMap: 'KOKO HOTEL 飛騨高山',
-    sources: [jr, ['濃飛巴士官網', 'https://www.nouhibus.co.jp/'], ['Dining BULL 餐廳資料及預約入口', 'https://autoreserve.com/ja/restaurants/fFuRAKu4Q8jb15uNGPG4']],
+    stay: amanek, hotelMap: 'ホテルアマネク飛騨高山 岐阜県高山市花里町4-75-3',
+    sources: [jr, ['濃飛巴士官網', 'https://www.nouhibus.co.jp/'], ['Dining BULL 餐廳資料及預約入口', 'https://autoreserve.com/ja/restaurants/fFuRAKu4Q8jb15uNGPG4'], ['HOTEL AMANEK 官方網站與交通', 'https://amanekhotels.jp/hidatakayama/access/']],
     cards: [
       { title: '名古屋 → 高山', transport: '交通待確認', items: [
         ['07:43', '名古屋出發', '表內同列 JR 名古屋站（新幹線出口）與濃飛巴士，交通工具、乘車地點、班次與票價待最終確認。若搭巴士，沿途可看國道風光。', 'JR 名古屋駅 新幹線口'],
         ['約 10:20', '預計抵達高山', '', '高山站']
       ] },
-      { title: '飯店寄放行李', items: [['約 10:20', koko, '抵達高山後寄放行李，飯店寄放規則待確認。', 'KOKO HOTEL 飛騨高山']] },
+      { title: '飯店寄放行李', items: [['約 10:20', amanek, '✅ 新住宿：HOTEL AMANEK Hida Takayama（ホテルアマネク飛騨高山）。地址：岐阜県高山市花里町4-75-3；JR 高山站東口步行約 3 分鐘。官方提供寄放行李服務；抵達後可先寄放。入住時間 15:00 起。', 'ホテルアマネク飛騨高山 岐阜県高山市花里町4-75-3']] },
       { title: '高山古街散策', items: [
         ['11:00', '宮川朝市', '行程表註記只到 12:00，當日營業時間待確認。', '高山 宮川朝市'],
         ['12:00', '飛驒高山老街', '逛老街、吃小吃。', oldTown, [['備選正餐 Mikado', 'みかど 高山']]],
@@ -69,7 +69,7 @@ const days = [
       { title: '日枝神社', items: [['15:00', '參拜日枝神社', '', '日枝神社 飛騨高山']] },
       { title: '陣屋稻荷神社', items: [['17:00', '參拜陣屋稻荷神社', '表列約 12 分鐘步行，接續晚餐。', '陣屋稲荷神社 高山']] },
       { title: 'Dining BULL 晚餐｜18:30 已預約', items: [['18:30', '🍽️ 炭焼きレストラン dining BULL（高山）', '✅ 使用者提供預約時間 18:30。地址：岐阜県高山市八軒町1-30，主打飛驒牛炭烤；預約人數、店家確認信及路線請自行核對。', '炭焼きレストラン dining BULL 岐阜県高山市八軒町1-30']], links: [['Dining BULL 餐廳資料／預約平台', 'https://autoreserve.com/ja/restaurants/fFuRAKu4Q8jb15uNGPG4']] },
-      { title: '飯店休息與泡湯', items: [['20:00', '休息、泡湯', '浴場開放時間待確認。']] }
+      { title: '飯店休息與泡湯', items: [['20:00', '返回 HOTEL AMANEK 休息、泡湯', '飯店頂樓設有溫泉大浴場、SPA 與三溫暖；不同設施的使用規範、營運時間與 SPA 服裝要求請以入住當日公告為準。', 'ホテルアマネク飛騨高山 岐阜県高山市花里町4-75-3']] }
     ]
   },
   {
@@ -79,7 +79,7 @@ const days = [
     sources: [nohi, jr, ['MIRAI TOWER 2026 冬季光影活動', 'https://www.nagoya-tv-tower.co.jp/event/star-illumination-2026/']],
     cards: [
       { title: '高山 → 新穗高', transport: '濃飛巴士', items: [
-        ['07:40', '高山濃飛巴士中心出發', '套票備註：奧飛驒まるごとバリューきっぷ。適用範圍、價格與巴士班次待確認。', '高山濃飛巴士中心'],
+        ['07:40', '高山濃飛巴士中心出發', '從 HOTEL AMANEK Hida Takayama 前往濃飛巴士中心：飯店官網表示距高山站東口步行約 3 分鐘，請提早離開飯店並確認巴士月台。套票：奧飛驒まるごとバリューきっぷ；適用範圍、價格與班次待確認。', '高山濃飛巴士中心'],
         ['09:16', '抵達新穗高纜車站', '', ropeway]
       ] },
       { title: '新穗高賞雪冒險', items: [
